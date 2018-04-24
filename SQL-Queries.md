@@ -77,3 +77,124 @@ FROM
 	ORDER BY num DESC)
 WHERE ROWNUM <= &var5
 ```
+### Tuple count
+```
+SELECT COUNT(*)
+FROM acc_user
+
+SELECT COUNT(*)
+FROM buyer
+
+SELECT COUNT(*)
+FROM seller
+
+SELECT COUNT(*)
+FROM house
+
+SELECT COUNT(*)
+FROM viewed
+
+SELECT COUNT(*) 
+FROM FANG.viewed
+
+SELECT COUNT(*)
+FROM likes
+
+SELECT COUNT(*) 
+FROM FANG.bought_house
+```
+
+### Delete a house
+```
+DELETE FROM viewed WHERE h_id = &var1
+DELETE FROM FANG.viewed WHERE h_id = &var1
+DELETE FROM likes WHERE h_id = &var1
+DELETE FROM house WHERE h_id = &var1
+```
+
+### Buy a house
+```
+DELETE FROM viewed WHERE h_id = &var1
+DELETE FROM FANG.viewed WHERE h_id = &var1
+DELETE FROM likes WHERE h_id = &var1
+SELECT * FROM house WHERE h_id = &var1
+INSERT INTO FANG.bought_house VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7, &var8, 
+	&var9, &var10, &var11, &var12, &var13, &var14, &var15, &var16)
+DELETE FROM house WHERE h_id = &var1
+```
+
+### Search houses
+```
+SELECT *
+FROM (
+	SELECT h_id, latitude, longitude, bedroomCnt, bathroomCnt, buildingQualityID, livingAreaSize, lotSize, zip, storyNum, price, yearBuilt
+	FROM house
+	WHERE zip = &var1 and price >= &var2 and price <= &var3 and bedroomCnt >= &var4 and bathroomCnt >= &var5 and buildingQualityID >= &var6
+		and livingAreaSize >= &var7 and story >= &var8 and lotSize >= &var9 and yearBuilt >= &var10)
+WHERE ROWNUM <= &var11
+```
+
+### Fetch information of own houses
+```
+SELECT h_id, latitude, longitude FROM house WHERE u_id = &var1
+```
+
+### Fetch liked houses of the user
+```
+SELECT house.h_id, latitude, longitude FROM house, likes WHERE house.h_id = likes.h_id and likes.u_id = &var1
+```
+
+### Fetch viewed houses of the user
+```
+SELECT house.h_id, latitude, longitude, time
+FROM (SELECT * FROM viewed 
+	 union 
+	 SELECT * FROM FANG.viewed) v,
+	 house 
+WHERE house.h_id = v.h_id and v.u_id = &var1
+```
+
+### Sell a house
+```
+INSERT INTO house VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7, &var8, &var9, &var10, &var11, &var12, &var13, &var14, &var15, &var16)
+```
+
+### Update information of a house
+```
+UPDATE house SET bathroomCnt = &var1, bedroomCnt = &var2, buildingQualityID = &var3, livingAreaSize = &var4, latitude = &var5, longitude = &var6, 
+    lotSize = &var7, zip = &var8, yearBuilt = &var9, storyNum = &var10, price = &var11, tax = &var12 WHERE h_id = &var13
+```
+
+### Add a house to like list
+```
+INSERT INTO likes VALUES(&var1, &var2)
+```
+
+### Remove a house from like list
+```
+DELETE FROM likes WHERE u_id = &var1 and h_id = &var2
+```
+
+### Fetch users who liked the house
+```
+SELECT u_id FROM likes WHERE h_id = &var1
+```
+
+### Fetch users who viewed the house
+```
+SELECT u_id
+FROM (SELECT * FROM viewed
+	 UNION
+	 SELECT * FROM FANG.viewed)
+WHERE h_id = &var1
+```
+
+### Add visited pages to viewed list
+```
+INSERT INTO viewed VALUES(&var1, &var2, to_date(&var3,'YYYY-MM-DD'))
+```
+
+### Fetch houses which have already been bought by the user
+```
+SELECT h_id, latitude, longitude FROM FANG.bought_house WHERE u_id = &var1
+```
