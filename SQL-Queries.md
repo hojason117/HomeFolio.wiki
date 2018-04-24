@@ -1,6 +1,6 @@
 # SQL Queries
 
-## User
+## _General user operations_
 
 ### Sign up
 ```SELECT * FROM acc_user WHERE email = &var1 and password = &var2
@@ -27,6 +27,9 @@ SELECT * FROM buyer WHERE u_id = &var1
 SELECT * FROM acc_user WHERE u_id = &var1
 UPDATE acc_user SET username = &var1, password = &var2, age = &var3, area = &var4, bio = &var5 WHERE u_id = &var6
 ```
+
+## _General search of houses_
+
 ### Fetch information of a single house
 ```
 SELECT * FROM house WHERE h_id = &var1
@@ -77,7 +80,7 @@ FROM
 	ORDER BY num DESC)
 WHERE ROWNUM <= &var5
 ```
-### Tuple count
+### Counting function
 ```
 SELECT COUNT(*)
 FROM acc_user
@@ -104,24 +107,8 @@ SELECT COUNT(*)
 FROM FANG.bought_house
 ```
 
-### Delete a house
-```
-DELETE FROM viewed WHERE h_id = &var1
-DELETE FROM FANG.viewed WHERE h_id = &var1
-DELETE FROM likes WHERE h_id = &var1
-DELETE FROM house WHERE h_id = &var1
-```
 
-### Buy a house
-```
-DELETE FROM viewed WHERE h_id = &var1
-DELETE FROM FANG.viewed WHERE h_id = &var1
-DELETE FROM likes WHERE h_id = &var1
-SELECT * FROM house WHERE h_id = &var1
-INSERT INTO FANG.bought_house VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7, &var8, 
-	&var9, &var10, &var11, &var12, &var13, &var14, &var15, &var16)
-DELETE FROM house WHERE h_id = &var1
-```
+## _Advanced search_
 
 ### Search houses
 ```
@@ -134,9 +121,59 @@ FROM (
 WHERE ROWNUM <= &var11
 ```
 
+## _Home Buyers_
+
+### Buy a house
+```
+DELETE FROM viewed WHERE h_id = &var1
+DELETE FROM FANG.viewed WHERE h_id = &var1
+DELETE FROM likes WHERE h_id = &var1
+SELECT * FROM house WHERE h_id = &var1
+INSERT INTO FANG.bought_house VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7, &var8, 
+	&var9, &var10, &var11, &var12, &var13, &var14, &var15, &var16)
+DELETE FROM house WHERE h_id = &var1
+```
+### Fetch houses which have already been bought by the user
+```
+SELECT h_id, latitude, longitude FROM FANG.bought_house WHERE u_id = &var1
+```
+
+## _Home sellers_
+
 ### Fetch information of own houses
 ```
 SELECT h_id, latitude, longitude FROM house WHERE u_id = &var1
+```
+
+### Delete a house
+```
+DELETE FROM viewed WHERE h_id = &var1
+DELETE FROM FANG.viewed WHERE h_id = &var1
+DELETE FROM likes WHERE h_id = &var1
+DELETE FROM house WHERE h_id = &var1
+```
+
+### Sell a house
+```
+INSERT INTO house VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7, &var8, &var9, &var10, &var11, &var12, &var13, &var14, &var15, &var16)
+```
+
+### Update information of a house
+```
+UPDATE house SET bathroomCnt = &var1, bedroomCnt = &var2, buildingQualityID = &var3, livingAreaSize = &var4, latitude = &var5, longitude = &var6, 
+    lotSize = &var7, zip = &var8, yearBuilt = &var9, storyNum = &var10, price = &var11, tax = &var12 WHERE h_id = &var13
+```
+
+## _Preferences_
+
+### Add a house to like list
+```
+INSERT INTO likes VALUES(&var1, &var2)
+```
+
+### Remove a house from like list
+```
+DELETE FROM likes WHERE u_id = &var1 and h_id = &var2
 ```
 
 ### Fetch liked houses of the user
@@ -154,26 +191,7 @@ FROM (SELECT * FROM viewed
 WHERE house.h_id = v.h_id and v.u_id = &var1
 ```
 
-### Sell a house
-```
-INSERT INTO house VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7, &var8, &var9, &var10, &var11, &var12, &var13, &var14, &var15, &var16)
-```
-
-### Update information of a house
-```
-UPDATE house SET bathroomCnt = &var1, bedroomCnt = &var2, buildingQualityID = &var3, livingAreaSize = &var4, latitude = &var5, longitude = &var6, 
-    lotSize = &var7, zip = &var8, yearBuilt = &var9, storyNum = &var10, price = &var11, tax = &var12 WHERE h_id = &var13
-```
-
-### Add a house to like list
-```
-INSERT INTO likes VALUES(&var1, &var2)
-```
-
-### Remove a house from like list
-```
-DELETE FROM likes WHERE u_id = &var1 and h_id = &var2
-```
+## _Others_
 
 ### Fetch users who liked the house
 ```
@@ -192,9 +210,4 @@ WHERE h_id = &var1
 ### Add visited pages to viewed list
 ```
 INSERT INTO viewed VALUES(&var1, &var2, to_date(&var3,'YYYY-MM-DD'))
-```
-
-### Fetch houses which have already been bought by the user
-```
-SELECT h_id, latitude, longitude FROM FANG.bought_house WHERE u_id = &var1
 ```
