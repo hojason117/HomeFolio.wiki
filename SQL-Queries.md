@@ -3,12 +3,14 @@
 ## _General user operations_
 
 ### Sign up
+Join HomeFolio: create a new account by providing email and password
 ```SELECT * FROM acc_user WHERE email = &var1 and password = &var2
 INSERT INTO acc_user VALUES (&var1, &var2, &var3, &var4, &var5, &var6, &var7)
 INSERT INTO seller VALUES (&var1)
 INSERT INTO buyer VALUES (&var1)
 ```
 ### Login
+Login your existing account
 ```
 SELECT * FROM acc_user WHERE email = &var1 and password = &var2
 SELECT * FROM seller WHERE u_id = &var1
@@ -23,6 +25,7 @@ SELECT * FROM buyer WHERE u_id = &var1
 ```
 
 ### Update user's information
+Update your information: username/password/age/area/biography
 ```
 SELECT * FROM acc_user WHERE u_id = &var1
 UPDATE acc_user SET username = &var1, password = &var2, age = &var3, area = &var4, bio = &var5 WHERE u_id = &var6
@@ -31,11 +34,13 @@ UPDATE acc_user SET username = &var1, password = &var2, age = &var3, area = &var
 ## _General search of houses_
 
 ### Fetch information of a single house
+Search of single house
 ```
 SELECT * FROM house WHERE h_id = &var1
 ```
 
 ### Fetch information of regional houses
+Positioning houses by latitude and longtitude
 ```
 SELECT *
 FROM (
@@ -47,6 +52,7 @@ WHERE ROWNUM <= &var5
 ```
 
 ### Fetch information of top liked houses
+Search result of top liked houses in selected area
 ```
 SELECT *
 FROM
@@ -64,6 +70,7 @@ WHERE ROWNUM <= &var5
 
 
 ### Fetch information of top viewed houses
+Search result of top viewed houses in selected area
 ```
 SELECT *
 FROM
@@ -81,6 +88,7 @@ FROM
 WHERE ROWNUM <= &var5
 ```
 ### Counting function
+The total amount of user(buyer/seller), houses, and history record of like/viewed operation
 ```
 SELECT COUNT(*)
 FROM acc_user
@@ -109,7 +117,7 @@ FROM FANG.bought_house
 
 
 ## _Advanced search_
-
+User can search their aimed houses by inputting several keywords
 ### Search houses
 ```
 SELECT *
@@ -146,6 +154,7 @@ SELECT h_id, latitude, longitude FROM house WHERE u_id = &var1
 ```
 
 ### Delete a house
+Seller can delete own house record
 ```
 DELETE FROM viewed WHERE h_id = &var1
 DELETE FROM FANG.viewed WHERE h_id = &var1
@@ -177,11 +186,13 @@ DELETE FROM likes WHERE u_id = &var1 and h_id = &var2
 ```
 
 ### Fetch liked houses of the user
+A like list of the user
 ```
 SELECT house.h_id, latitude, longitude FROM house, likes WHERE house.h_id = likes.h_id and likes.u_id = &var1
 ```
 
 ### Fetch viewed houses of the user
+A browsing history of the user
 ```
 SELECT house.h_id, latitude, longitude, time
 FROM (SELECT * FROM viewed 
