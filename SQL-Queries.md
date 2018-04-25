@@ -286,7 +286,8 @@ FROM
 ```
 
 ### Determine whether a user is active
-```SELECT count(*)
+```
+SELECT count(*)
 FROM (SELECT * FROM viewed
       UNION
       SELECT * FROM FANG.viewed)
