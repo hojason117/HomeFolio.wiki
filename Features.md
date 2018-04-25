@@ -3,7 +3,7 @@
 * [General user opertions](#general-user-operations)
 	* [Sign up](#sign-up)
 	* [Login](#login)
-	* [Fetch user's information](#fetch-user's-information)
+	* [Fetch user's information](#fetch-user-s-information)
 	* [Update user's information](#update-user's-information)
 * [General search houses](#general-search-houses)
 	* [Fetch information of a single house](#fetch-information-of-regional-houses)
