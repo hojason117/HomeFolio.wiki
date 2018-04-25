@@ -1,6 +1,6 @@
 # SQL Queries
 ## Index 
-* [General user opertions](#general-user-operations)
+* [General user operations](#general-user-operations)
 	* [Sign up](#sign-up)
 	* [Login](#login)
 	* [Fetch user's information](#fetch-users-information)
