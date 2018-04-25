@@ -1,6 +1,38 @@
 # SQL Queries
+## Index 
+* [General user opertions](#general-user-operations)
+	* [Sign up](#sign-up)
+	* [Login](#login)
+	* [Fetch user's information](#fetch-users-information)
+	* [Update user's information](#update-users-information)
+* [General house searching](#general-house-searching)
+	* [Fetch information of a single house](#fetch-information-of-regional-houses)
+	* [Fetch information of top liked houses](#fetch-information-of-top-liked-houses)
+	* [Fetch information of top viewed houses](#fetch-information-of-top-viewed-houses)
+	* [Counting function](#counting-function)
+* [Advanced search](#advanced-search)
+	* [Search houses](#search-houses)
+* [Home Buyers](#home-buyers)
+	* [Buy a house](#buy-a-house)
+	* [Fetch houses which have already been bought by the user](#fetch-houses-which-have-already-been-bought-by-the-user)
+* [Home sellers](#home-sellers)
+	* [Fetch information of own houses](#fetch-information-of-own-houses)
+	* [Delete a house](#delete-a-house)
+	* [Sell a house](#sell-a-house)
+	* [Update information of a house](#update-information-of-a-house)
+* [Preferences](#preferences)
+	* [Add a house to like list](#add-a-house-to-like-list)
+	* [Remove a house from like list](#remove-a-house-from-like-list)
+	* [Fetch liked houses of the user](#fetch-liked-houses-of-the-user)
+	* [Fetch viewed houses of the user](#fetch-viewed-houses-of-the-user)
+* [Others](#others)
+	* [Fetch users who liked the house](#fetch-users-who-liked-the-house)
+	* [Fetch users who viewed the house](#fetch-users-who-viewed-the-house)
+	* [Add visited pages to viewed list](#add-visited-pages-to-viewed-list)
+  
+	
 
-## _General user operations_
+## General user operations
 
 ### Sign up
 Join HomeFolio: create a new account by providing email and password
@@ -31,7 +63,7 @@ SELECT * FROM acc_user WHERE u_id = &var1
 UPDATE acc_user SET username = &var1, password = &var2, age = &var3, area = &var4, bio = &var5 WHERE u_id = &var6
 ```
 
-## _General search of houses_
+## _General house searching_
 
 ### Fetch information of a single house
 Search of single house
