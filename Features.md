@@ -5,7 +5,7 @@
 	* [Login](#login)
 	* [Fetch user's information](#fetch-users-information)
 	* [Update user's information](#update-users-information)
-* [General search of houses](#general-search-of-houses)
+* [General house searching](#general-house-searching)
 	* [Fetch information of a single house](#fetch-information-of-regional-houses)
 	* [Fetch information of top liked houses](#fetch-information-of-top-liked-houses)
 	* [Fetch information of top viewed houses](#fetch-information-of-top-viewed-houses)
@@ -63,7 +63,7 @@ SELECT * FROM acc_user WHERE u_id = &var1
 UPDATE acc_user SET username = &var1, password = &var2, age = &var3, area = &var4, bio = &var5 WHERE u_id = &var6
 ```
 
-## _General search of houses_
+## _General house searching_
 
 ### Fetch information of a single house
 Search of single house
