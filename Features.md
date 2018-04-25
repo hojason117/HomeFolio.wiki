@@ -4,7 +4,7 @@
 	* [Sign up](#sign-up)
 	* [Login](#login)
 	* [Fetch user's information](#fetch-users-information)
-	* [Update user's information](#update-user's-information)
+	* [Update user's information](#update-users-information)
 * [General search of houses](#general-search-of-houses)
 	* [Fetch information of a single house](#fetch-information-of-regional-houses)
 	* [Fetch information of top liked houses](#fetch-information-of-top-liked-houses)
