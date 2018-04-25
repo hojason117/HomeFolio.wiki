@@ -288,7 +288,7 @@ FROM
 ### Determine whether a user is active
 ```SELECT count(*)
 FROM (SELECT * FROM viewed
-	 UNION
-	 SELECT * FROM FANG.viewed)
+      UNION
+      SELECT * FROM FANG.viewed)
 WHERE u_id = &var1 and time > to_date(&var2,'YYYY-MM-DD')
 ```
