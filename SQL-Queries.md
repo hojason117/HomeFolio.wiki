@@ -259,7 +259,9 @@ INSERT INTO viewed VALUES(&var1, &var2, to_date(&var3,'YYYY-MM-DD'))
 ```
 
 ### FetchBoughtHouse 
+```
 SELECT h_id, latitude, longitude FROM FANG.bought_house WHERE u_id = &var1
+```
 
 ### IsPopularUser
 ```
