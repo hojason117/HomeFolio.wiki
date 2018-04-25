@@ -1,6 +1,6 @@
 # SQL Queries
 ## Index 
-* [General user opertions](#General-user-operations)
+* [General user opertions](#general-user-operations)
 	* [Sign up](#sign-up)
 	* [Login](#Login)
 	* [Fetch user's information](#fetch-uset's-information)
@@ -32,7 +32,7 @@
   
 	
 
-## _General user operations_
+## General user operations
 
 ### Sign up
 Join HomeFolio: create a new account by providing email and password
