@@ -258,12 +258,12 @@ WHERE h_id = &var1
 INSERT INTO viewed VALUES(&var1, &var2, to_date(&var3,'YYYY-MM-DD'))
 ```
 
-### FetchBoughtHouse
+### Get buy history
 ```
 SELECT h_id, latitude, longitude FROM FANG.bought_house WHERE u_id = &var1
 ```
 
-### IsPopularUser
+### Determine whether a user is popular
 ```
 SELECT *
 FROM
@@ -285,7 +285,7 @@ FROM
 		SELECT * FROM FANG.viewed)))
 ```
 
-### IsActiveUser
+### Determine whether a user is active
 ```SELECT count(*)
 FROM (SELECT * FROM viewed
 	 UNION
