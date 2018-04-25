@@ -254,3 +254,36 @@ WHERE h_id = &var1
 ```
 INSERT INTO viewed VALUES(&var1, &var2, to_date(&var3,'YYYY-MM-DD'))
 ```
+
+### FetchBoughtHouse 
+SELECT h_id, latitude, longitude FROM FANG.bought_house WHERE u_id = &var1
+
+### IsPopularUser
+```
+SELECT *
+FROM
+	(SELECT count(*) as likecount
+	FROM
+		((SELECT h_id
+		FROM house
+		WHERE u_id = &var1)
+		NATURAL JOIN
+		likes)),
+	(SELECT count(*) as viewcount
+	FROM
+		((SELECT h_id
+		FROM house
+		WHERE u_id = &var1)
+		NATURAL JOIN
+		(SELECT * FROM viewed
+		UNION
+		SELECT * FROM FANG.viewed)))
+```
+
+### IsActiveUser
+```SELECT count(*)
+FROM (SELECT * FROM viewed
+	 UNION
+	 SELECT * FROM FANG.viewed)
+WHERE u_id = &var1 and time > to_date(&var2,'YYYY-MM-DD')
+```
