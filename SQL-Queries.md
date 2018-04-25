@@ -12,7 +12,7 @@
 	* [Counting function](#counting-function)
 * [Advanced search](#advanced-search)
 	* [Search houses](#search-houses)
-* [Home Buyers](#home-buyers)
+* [Home buyers](#home-buyers)
 	* [Buy a house](#buy-a-house)
 	* [Fetch houses which have already been bought by the user](#fetch-houses-which-have-already-been-bought-by-the-user)
 * [Home sellers](#home-sellers)
