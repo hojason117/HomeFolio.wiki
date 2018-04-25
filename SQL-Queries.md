@@ -29,6 +29,7 @@
 	* [Fetch users who liked the house](#fetch-users-who-liked-the-house)
 	* [Fetch users who viewed the house](#fetch-users-who-viewed-the-house)
 	* [Add visited pages to viewed list](#add-visited-pages-to-viewed-list)
+        * [FetchBoughtHouse](#fetchboughthouse)
         * [IsPopularUser](#ispopularuser)
         * [IsActiveUser](#isactiveuser)
   
